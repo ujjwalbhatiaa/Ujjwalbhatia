@@ -612,7 +612,7 @@ const DATA = {
       degree: "BSc Honours, Computing Science — AI Specialization",
       location: "Edmonton, AB",
       period: "2024 – Present",
-      note: "Honours program specializing in Artificial Intelligence. Expected graduation: June 2028.",
+      note: "Honours program specializing in Artificial Intelligence. Expected graduation: April 30, 2028.",
     },
     {
       school: "DAV Public School",
