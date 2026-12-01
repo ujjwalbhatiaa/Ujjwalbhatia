@@ -234,7 +234,7 @@ const DATA = {
     {
       title: "tiny-redis — RESP-Protocol Redis Clone",
       blurb:
-        "A Redis clone in pure Python (standard library only) that the real `redis-cli` can talk to: strings, lists, sets, and hashes with key expiry, glob `KEYS`, cursor-based `SCAN` iteration with `MATCH`/`COUNT`, set algebra (`SINTER`/`SUNION`/`SDIFF`), numeric commands, and RDB-style snapshots with save/load. Thread-safe keyspace behind a re-entrant lock, with an incremental RESP protocol parser. Benchmarked at ~36k ops/sec over loopback; backed by a 212-test pytest suite that spins up a real server and speaks RESP over a socket. Also shipped twenty-four dependency-free Python CLI tools, one per day (Nov 7–30, 2026), each with its own test suite.",
+        "A Redis clone in pure Python (standard library only) that the real `redis-cli` can talk to: strings, lists, sets, and hashes with key expiry, glob `KEYS`, cursor-based `SCAN` iteration with `MATCH`/`COUNT`, set algebra (`SINTER`/`SUNION`/`SDIFF`), numeric commands, and RDB-style snapshots with save/load. Thread-safe keyspace behind a re-entrant lock, with an incremental RESP protocol parser. Benchmarked at ~36k ops/sec over loopback; backed by a 212-test pytest suite that spins up a real server and speaks RESP over a socket. Also shipped twenty-five dependency-free Python CLI tools, one per day (Nov 7–Dec 1, 2026), each with its own test suite.",
       tags: ["Python", "Networking", "Databases", "Systems"],
       link: "",
       repo: "https://github.com/ujjwalbhatiaa/tiny-redis",
@@ -428,6 +428,15 @@ const DATA = {
       link: "",
       repo: "https://github.com/ujjwalbhatiaa/csvmerge",
       highlight: "CSV merging",
+    },
+    {
+      title: "csvstat — CSV Column Profiler",
+      blurb:
+        "Profile the columns of a CSV file — per-column value/empty/distinct counts, inferred type (int/float/bool/date/string), and type-appropriate stats (min/max/mean/median for numbers, earliest/latest for dates, most-common values + lengths for text). Features --columns subset/ordering, --top N, --delimiter, --json output, and stdin via -. Pure Python standard library, no dependencies. Backed by a 31-test pytest suite.",
+      tags: ["Python", "CLI", "Data"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/csvstat",
+      highlight: "Column profiling",
     },
     {
       title: "epoch — CLI Timestamp Converter",
