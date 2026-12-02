@@ -234,7 +234,7 @@ const DATA = {
     {
       title: "tiny-redis — RESP-Protocol Redis Clone",
       blurb:
-        "A Redis clone in pure Python (standard library only) that the real `redis-cli` can talk to: strings, lists, sets, and hashes with key expiry, glob `KEYS`, cursor-based `SCAN` iteration with `MATCH`/`COUNT`, set algebra (`SINTER`/`SUNION`/`SDIFF`), numeric commands, and RDB-style snapshots with save/load. Thread-safe keyspace behind a re-entrant lock, with an incremental RESP protocol parser. Benchmarked at ~36k ops/sec over loopback; backed by a 212-test pytest suite that spins up a real server and speaks RESP over a socket. Also shipped twenty-five dependency-free Python CLI tools, one per day (Nov 7–Dec 1, 2026), each with its own test suite.",
+        "A Redis clone in pure Python (standard library only) that the real `redis-cli` can talk to: strings, lists, sets, and hashes with key expiry, glob `KEYS`, cursor-based `SCAN` iteration with `MATCH`/`COUNT`, set algebra (`SINTER`/`SUNION`/`SDIFF`), numeric commands, and RDB-style snapshots with save/load. Thread-safe keyspace behind a re-entrant lock, with an incremental RESP protocol parser. Benchmarked at ~36k ops/sec over loopback; backed by a 212-test pytest suite that spins up a real server and speaks RESP over a socket. Also shipped twenty-six dependency-free Python CLI tools, one per day (Nov 7–Dec 2, 2026), each with its own test suite.",
       tags: ["Python", "Networking", "Databases", "Systems"],
       link: "",
       repo: "https://github.com/ujjwalbhatiaa/tiny-redis",
@@ -437,6 +437,15 @@ const DATA = {
       link: "",
       repo: "https://github.com/ujjwalbhatiaa/csvstat",
       highlight: "Column profiling",
+    },
+    {
+      title: "imginfo — Image Format & Dimensions",
+      blurb:
+        "Report an image file's format and dimensions — PNG, JPEG, GIF, BMP, and WebP — by reading header bytes, no decoding. Multiple files, --json output, --recursive directory scan, and per-format extras (PNG bit depth/colour type/interlace, JPEG precision/components/progressive, GIF version/animated, BMP bit depth, WebP VP8/VP8L/VP8X encoding). Pure Python standard library, no dependencies. Backed by a 34-test pytest suite.",
+      tags: ["Python", "CLI"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/imginfo",
+      highlight: "Image headers",
     },
     {
       title: "epoch — CLI Timestamp Converter",
