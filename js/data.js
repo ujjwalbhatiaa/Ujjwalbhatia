@@ -234,7 +234,7 @@ const DATA = {
     {
       title: "tiny-redis — RESP-Protocol Redis Clone",
       blurb:
-        "A Redis clone in pure Python (standard library only) that the real `redis-cli` can talk to: strings, lists, sets, and hashes with key expiry, glob `KEYS`, cursor-based `SCAN` iteration with `MATCH`/`COUNT`, set algebra (`SINTER`/`SUNION`/`SDIFF`), numeric commands, and RDB-style snapshots with save/load. Thread-safe keyspace behind a re-entrant lock, with an incremental RESP protocol parser. Benchmarked at ~36k ops/sec over loopback; backed by a 212-test pytest suite that spins up a real server and speaks RESP over a socket. Also shipped twenty-six dependency-free Python CLI tools, one per day (Nov 7–Dec 2, 2026), each with its own test suite.",
+        "A Redis clone in pure Python (standard library only) that the real `redis-cli` can talk to: strings, lists, sets, and hashes with key expiry, glob `KEYS`, cursor-based `SCAN` iteration with `MATCH`/`COUNT`, set algebra (`SINTER`/`SUNION`/`SDIFF`), numeric commands, and RDB-style snapshots with save/load. Thread-safe keyspace behind a re-entrant lock, with an incremental RESP protocol parser. Benchmarked at ~36k ops/sec over loopback; backed by a 212-test pytest suite that spins up a real server and speaks RESP over a socket. Also shipped twenty-seven dependency-free Python CLI tools, one per day (Nov 7–Dec 3, 2026), each with its own test suite.",
       tags: ["Python", "Networking", "Databases", "Systems"],
       link: "",
       repo: "https://github.com/ujjwalbhatiaa/tiny-redis",
@@ -446,6 +446,15 @@ const DATA = {
       link: "",
       repo: "https://github.com/ujjwalbhatiaa/imginfo",
       highlight: "Image headers",
+    },
+    {
+      title: "textstat — Text File Statistics",
+      blurb:
+        "Word, line, character, sentence and paragraph counts for text files — plus a reading-time estimate and the most frequent words. Multiple files with a TOTAL row, --json output, --recursive directory scan, --top N, --all-words (include stopwords), and --wpm N reading speed. Pure Python standard library, no dependencies. Backed by a 33-test pytest suite.",
+      tags: ["Python", "CLI"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/textstat",
+      highlight: "Text statistics",
     },
     {
       title: "epoch — CLI Timestamp Converter",
