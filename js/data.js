@@ -484,6 +484,15 @@ const DATA = {
       highlight: "RSS/Atom feeds",
     },
     {
+      title: "todotxt — Plain-Text Todo Manager",
+      blurb:
+        "Manage todos from the command line in the plain-text todo.txt format — add, list, complete, delete, prioritize, and archive tasks with projects, contexts, and due dates. Overdue and due-soon tasks are flagged; --json output, --db override, and per-priority/project stats included. Hand-edited lines that don't parse are kept as plain text rather than dropped. Pure Python standard library, no dependencies. Backed by a 29-test pytest suite.",
+      tags: ["Python", "CLI"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/todotxt",
+      highlight: "Todo.txt tasks",
+    },
+    {
       title: "epoch — CLI Timestamp Converter",
       blurb:
         "Convert timestamps from the command line — Unix seconds (or milliseconds) ↔ ISO 8601 dates across IANA timezones, with now/to/from/diff/add and human durations like 2d3h30m. No dependencies, pure Python standard library. Backed by a 31-test pytest suite.",
