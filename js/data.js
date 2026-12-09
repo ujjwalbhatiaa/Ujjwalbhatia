@@ -493,6 +493,24 @@ const DATA = {
       highlight: "Todo.txt tasks",
     },
     {
+      title: "focuslog — Pomodoro Focus Timer",
+      blurb:
+        "Run Pomodoro focus sessions from the command line — 25-minute focus blocks with short breaks and a long break at the end, every interval logged automatically so you can see focused time per task and per day, with daily stats and streaks. Pure Python standard library, no dependencies. Backed by a 23-test pytest suite.",
+      tags: ["Python", "CLI"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/focuslog",
+      highlight: "Pomodoro sessions",
+    },
+    {
+      title: "treeview — Directory-Tree Visualizer",
+      blurb:
+        "Visualize a directory tree with size rollups from the command line — every directory shows the total size of everything inside it, so you can spot at a glance where the space went. Pure Python standard library, no dependencies. Backed by a 26-test pytest suite.",
+      tags: ["Python", "CLI"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/treeview",
+      highlight: "Size rollups",
+    },
+    {
       title: "epoch — CLI Timestamp Converter",
       blurb:
         "Convert timestamps from the command line — Unix seconds (or milliseconds) ↔ ISO 8601 dates across IANA timezones, with now/to/from/diff/add and human durations like 2d3h30m. No dependencies, pure Python standard library. Backed by a 31-test pytest suite.",
