@@ -511,6 +511,15 @@ const DATA = {
       highlight: "Size rollups",
     },
     {
+      title: "changelog — CHANGELOG.md Generator",
+      blurb:
+        "Generate a clean CHANGELOG.md from git history — reads git log, groups commits by conventional-commit type (feat, fix, docs, …) with a dedicated Breaking Changes section, and splits them into version sections by git tags, with everything newer than the latest tag under Unreleased. Pure Python standard library, no dependencies. Backed by a 16-test unittest suite.",
+      tags: ["Python", "CLI"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/changelog",
+      highlight: "Git history → changelog",
+    },
+    {
       title: "epoch — CLI Timestamp Converter",
       blurb:
         "Convert timestamps from the command line — Unix seconds (or milliseconds) ↔ ISO 8601 dates across IANA timezones, with now/to/from/diff/add and human durations like 2d3h30m. No dependencies, pure Python standard library. Backed by a 31-test pytest suite.",
