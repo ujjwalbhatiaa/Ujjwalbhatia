@@ -520,6 +520,24 @@ const DATA = {
       highlight: "Git history → changelog",
     },
     {
+      title: "icsq — iCalendar (.ics) Query CLI",
+      blurb:
+        "Query iCalendar (.ics) files from the command line — list events with date-range and text filters (table, CSV, or JSON output), see what's coming up in the next N days, find scheduling conflicts between overlapping events, and summarize busy hours and your busiest day. Handles TZID, UTC, all-day events, and durations. Pure Python standard library, no dependencies. Backed by a 25-test unittest suite.",
+      tags: ["Python", "CLI"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/icsq",
+      highlight: "Calendar conflicts",
+    },
+    {
+      title: "semverq — Semantic Versioning CLI",
+      blurb:
+        "Parse, compare, sort, bump, and range-check Semantic Versions (SemVer 2.0.0) from the command line — precedence follows semver.org exactly, and range checks follow npm semantics: caret, tilde, wildcards, hyphen ranges, and OR groups, including the prerelease-exclusion rule. Pure Python standard library, no dependencies. Backed by a 31-test unittest suite.",
+      tags: ["Python", "CLI"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/semverq",
+      highlight: "npm-style ranges",
+    },
+    {
       title: "epoch — CLI Timestamp Converter",
       blurb:
         "Convert timestamps from the command line — Unix seconds (or milliseconds) ↔ ISO 8601 dates across IANA timezones, with now/to/from/diff/add and human durations like 2d3h30m. No dependencies, pure Python standard library. Backed by a 31-test pytest suite.",
