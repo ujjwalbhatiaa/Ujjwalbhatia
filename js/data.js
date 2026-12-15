@@ -234,7 +234,7 @@ const DATA = {
     {
       title: "tiny-redis — RESP-Protocol Redis Clone",
       blurb:
-        "A Redis clone in pure Python (standard library only) that the real `redis-cli` can talk to: strings, lists, sets, and hashes with key expiry, glob `KEYS`, cursor-based `SCAN` iteration with `MATCH`/`COUNT`, set algebra (`SINTER`/`SUNION`/`SDIFF`), numeric commands, and RDB-style snapshots with save/load. Thread-safe keyspace behind a re-entrant lock, with an incremental RESP protocol parser. Benchmarked at ~36k ops/sec over loopback; backed by a 212-test pytest suite that spins up a real server and speaks RESP over a socket. Also shipped thirty dependency-free Python CLI tools, one per day (Nov 7–Dec 6, 2026), each with its own test suite.",
+        "A Redis clone in pure Python (standard library only) that the real `redis-cli` can talk to: strings, lists, sets, and hashes with key expiry, glob `KEYS`, cursor-based `SCAN` iteration with `MATCH`/`COUNT`, set algebra (`SINTER`/`SUNION`/`SDIFF`), numeric commands, and RDB-style snapshots with save/load. Thread-safe keyspace behind a re-entrant lock, with an incremental RESP protocol parser. Benchmarked at ~36k ops/sec over loopback; backed by a 212-test pytest suite that spins up a real server and speaks RESP over a socket. Also shipped 38 dependency-free Python CLI tools, one per day (Nov 7–Dec 14, 2026), each with its own test suite.",
       tags: ["Python", "Networking", "Databases", "Systems"],
       link: "",
       repo: "https://github.com/ujjwalbhatiaa/tiny-redis",
@@ -536,6 +536,24 @@ const DATA = {
       link: "",
       repo: "https://github.com/ujjwalbhatiaa/semverq",
       highlight: "npm-style ranges",
+    },
+    {
+      title: "urlq — URL & Query-String CLI",
+      blurb:
+        "Inspect URLs and do query-string surgery from the command line — parse components (embedded passwords masked), get/set/remove parameters preserving order and duplicates, strip tracking parameters (utm_*, fbclid, gclid, …), normalize equivalent URLs to one canonical form, and check for bad ports, broken percent-encoding, and missing hosts. Pure Python standard library, no dependencies. Backed by a 38-test unittest suite.",
+      tags: ["Python", "CLI"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/urlq",
+      highlight: "Tracking-param cleaner",
+    },
+    {
+      title: "jwtq — JSON Web Token CLI",
+      blurb:
+        "Decode, check, verify, and sign JSON Web Tokens from the command line, so tokens never need to be pasted into a website — expiry and not-before checks with clock-skew leeway, alg:none and unsigned-token flagging, HS256/384/512 signature verification with constant-time comparison, and test-token minting. Pure Python standard library, no dependencies. Backed by a 28-test unittest suite.",
+      tags: ["Python", "CLI"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/jwtq",
+      highlight: "No token pasting",
     },
     {
       title: "epoch — CLI Timestamp Converter",
