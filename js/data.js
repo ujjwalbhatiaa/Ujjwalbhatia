@@ -565,6 +565,15 @@ const DATA = {
       highlight: "jq for TOML",
     },
     {
+      title: "diffq — Unified-Diff Summariser CLI",
+      blurb:
+        "Summarise a unified diff — git diff, git log -p, or diff -u output — into the numbers you want before reviewing: files changed, insertions, deletions, hunks, renames, new/deleted and binary files, plus the largest changes. Zero dependencies, pure Python standard library. Backed by a 21-test pytest suite.",
+      tags: ["Python", "CLI"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/diffq",
+      highlight: "Diff stats",
+    },
+    {
       title: "colorq — Colour Converter & WCAG Contrast Checker",
       blurb:
         "Answer the colour questions that come up while building interfaces from the command line — convert between hex, RGB, and HSL, check whether a text colour passes WCAG AA contrast on a background, and blend two colours. Zero dependencies, pure Python standard library. Backed by a 30-test pytest suite.",
