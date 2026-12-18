@@ -565,6 +565,15 @@ const DATA = {
       highlight: "jq for TOML",
     },
     {
+      title: "gpxq — GPX Track Analyser CLI",
+      blurb:
+        "Analyse GPX tracks from the command line — distance, elevation gain/loss with GPS-noise filtering, elapsed vs. moving time, average pace, and per-kilometre splits with interpolated boundary times. Works with Strava, Garmin, and Apple Watch exports. Zero dependencies, pure Python standard library. Backed by a 15-test unittest suite.",
+      tags: ["Python", "CLI"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/gpxq",
+      highlight: "GPS track stats",
+    },
+    {
       title: "diffq — Unified-Diff Summariser CLI",
       blurb:
         "Summarise a unified diff — git diff, git log -p, or diff -u output — into the numbers you want before reviewing: files changed, insertions, deletions, hunks, renames, new/deleted and binary files, plus the largest changes. Zero dependencies, pure Python standard library. Backed by a 21-test pytest suite.",
