@@ -574,6 +574,15 @@ const DATA = {
       highlight: "GPS track stats",
     },
     {
+      title: "bibq — BibTeX Linter CLI",
+      blurb:
+        "Lint, deduplicate, and summarise BibTeX files from the command line — catch duplicate keys, DOIs, and titles, flag entries missing required fields per entry type, emit a cleaned bibliography, and get counts by type/year plus top venues as JSON. Zero dependencies, pure Python standard library. Backed by a 10-test unittest suite.",
+      tags: ["Python", "CLI"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/bibq",
+      highlight: "BibTeX linting",
+    },
+    {
       title: "diffq — Unified-Diff Summariser CLI",
       blurb:
         "Summarise a unified diff — git diff, git log -p, or diff -u output — into the numbers you want before reviewing: files changed, insertions, deletions, hunks, renames, new/deleted and binary files, plus the largest changes. Zero dependencies, pure Python standard library. Backed by a 21-test pytest suite.",
