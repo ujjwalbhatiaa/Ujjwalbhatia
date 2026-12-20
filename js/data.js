@@ -583,6 +583,15 @@ const DATA = {
       highlight: "BibTeX linting",
     },
     {
+      title: "cronq — Cron Expression Parser & Scheduler CLI",
+      blurb:
+        "Parse, explain, and validate 5-field cron expressions from the command line — plain-English explanations, per-field validation, and next-run computation from any datetime. Zero dependencies, pure Python standard library. Backed by a 34-test unittest suite.",
+      tags: ["Python", "CLI"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/cronq",
+      highlight: "Cron explained",
+    },
+    {
       title: "diffq — Unified-Diff Summariser CLI",
       blurb:
         "Summarise a unified diff — git diff, git log -p, or diff -u output — into the numbers you want before reviewing: files changed, insertions, deletions, hunks, renames, new/deleted and binary files, plus the largest changes. Zero dependencies, pure Python standard library. Backed by a 21-test pytest suite.",
