@@ -538,6 +538,15 @@ const DATA = {
       highlight: "Web performance",
     },
     {
+      title: "vcfq — vCard Inspector & Converter CLI",
+      blurb:
+        "Inspect and convert vCard contact files from the command line — summary counts, duplicate detection by email or phone, CSV/JSON export, and search. Zero dependencies, pure Python standard library. Backed by a 13-test unittest suite.",
+      tags: ["Python", "CLI"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/vcfq",
+      highlight: "Contact cleanup",
+    },
+    {
       title: "semverq — Semantic Versioning CLI",
       blurb:
         "Parse, compare, sort, bump, and range-check Semantic Versions (SemVer 2.0.0) from the command line — precedence follows semver.org exactly, and range checks follow npm semantics: caret, tilde, wildcards, hyphen ranges, and OR groups, including the prerelease-exclusion rule. Pure Python standard library, no dependencies. Backed by a 31-test unittest suite.",
