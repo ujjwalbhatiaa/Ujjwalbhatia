@@ -529,6 +529,15 @@ const DATA = {
       highlight: "Calendar conflicts",
     },
     {
+      title: "harq — HAR Analyzer CLI",
+      blurb:
+        "Analyze HAR (HTTP Archive) files from browser devtools — request counts by status, method, and host, total transfer size, slowest requests, cache-hit hints, and a waterfall timing summary by phase, with JSON output. Pure Python standard library, no dependencies. Backed by an 18-test unittest suite.",
+      tags: ["Python", "CLI"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/harq",
+      highlight: "Web performance",
+    },
+    {
       title: "semverq — Semantic Versioning CLI",
       blurb:
         "Parse, compare, sort, bump, and range-check Semantic Versions (SemVer 2.0.0) from the command line — precedence follows semver.org exactly, and range checks follow npm semantics: caret, tilde, wildcards, hyphen ranges, and OR groups, including the prerelease-exclusion rule. Pure Python standard library, no dependencies. Backed by a 31-test unittest suite.",
@@ -572,6 +581,24 @@ const DATA = {
       link: "",
       repo: "https://github.com/ujjwalbhatiaa/gpxq",
       highlight: "GPS track stats",
+    },
+    {
+      title: "srtq — Subtitle Inspector & Converter CLI",
+      blurb:
+        "Inspect, shift, and convert SubRip subtitle files from the command line. Zero dependencies, pure Python standard library. Backed by a 12-test unittest suite.",
+      tags: ["Python", "CLI"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/srtq",
+      highlight: "Subtitle tools",
+    },
+    {
+      title: "loglineq — Access-Log Summariser CLI",
+      blurb:
+        "Summarize web server access logs from the command line — status breakdown, top paths and clients, and latency percentiles. Zero dependencies, pure Python standard library.",
+      tags: ["Python", "CLI"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/loglineq",
+      highlight: "Log analytics",
     },
     {
       title: "bibq — BibTeX Linter CLI",
