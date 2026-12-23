@@ -547,6 +547,24 @@ const DATA = {
       highlight: "Contact cleanup",
     },
     {
+      title: "robotsq — robots.txt Checker CLI",
+      blurb:
+        "Parse robots.txt and test whether paths and URLs are allowed for a user-agent — longest-match rule with * and $ wildcards, plus sitemap listing and crawl-delay, with JSON output. Zero dependencies, pure Python standard library. Backed by a 21-test unittest suite.",
+      tags: ["Python", "CLI"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/robotsq",
+      highlight: "Crawler rules",
+    },
+    {
+      title: "sitemapq — Sitemap Analyzer CLI",
+      blurb:
+        "Analyze sitemap.xml and sitemap index files (gzip auto-detected) — counts by host, extension, lastmod year/month, priority and changefreq, duplicate URL detection, with JSON output. Zero dependencies, pure Python standard library. Backed by a 19-test unittest suite.",
+      tags: ["Python", "CLI"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/sitemapq",
+      highlight: "SEO sitemaps",
+    },
+    {
       title: "semverq — Semantic Versioning CLI",
       blurb:
         "Parse, compare, sort, bump, and range-check Semantic Versions (SemVer 2.0.0) from the command line — precedence follows semver.org exactly, and range checks follow npm semantics: caret, tilde, wildcards, hyphen ranges, and OR groups, including the prerelease-exclusion rule. Pure Python standard library, no dependencies. Backed by a 31-test unittest suite.",
