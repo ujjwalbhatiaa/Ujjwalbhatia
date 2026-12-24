@@ -565,6 +565,24 @@ const DATA = {
       highlight: "SEO sitemaps",
     },
     {
+      title: "envq — .env File Checker CLI",
+      blurb:
+        "Inspect, lint, and diff .env files with values masked by default — flags duplicates, empty or placeholder values, and key differences between environments, with JSON output and CI-friendly exit codes. Zero dependencies, pure Python standard library. Backed by a 27-test unittest suite.",
+      tags: ["Python", "CLI"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/envq",
+      highlight: "Config linting",
+    },
+    {
+      title: "ipq — CIDR Calculator CLI",
+      blurb:
+        "IPv4 and IPv6 CIDR calculator — network, broadcast, and usable-host info, contains and overlap checks, subnet splitting, and address-range summarisation, with JSON output. Zero dependencies, pure Python standard library. Backed by a 31-test unittest suite.",
+      tags: ["Python", "CLI"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/ipq",
+      highlight: "Networking math",
+    },
+    {
       title: "semverq — Semantic Versioning CLI",
       blurb:
         "Parse, compare, sort, bump, and range-check Semantic Versions (SemVer 2.0.0) from the command line — precedence follows semver.org exactly, and range checks follow npm semantics: caret, tilde, wildcards, hyphen ranges, and OR groups, including the prerelease-exclusion rule. Pure Python standard library, no dependencies. Backed by a 31-test unittest suite.",
