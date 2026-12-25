@@ -583,6 +583,24 @@ const DATA = {
       highlight: "Networking math",
     },
     {
+      title: "zipq — ZIP Archive Inspector CLI",
+      blurb:
+        "Inspect ZIP archives without extracting them — sizes, compression, duplicates, encrypted and symlink entries, and zip-slip unsafe-path detection, with CRC verification, JSON output, and CI-friendly check exit codes. Zero dependencies, pure Python standard library. Backed by a 22-test unittest suite.",
+      tags: ["Python", "CLI"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/zipq",
+      highlight: "Zip-slip detection",
+    },
+    {
+      title: "uuidq — UUID Inspector & Generator CLI",
+      blurb:
+        "Inspect, validate, and generate UUIDs — decodes version, variant, and the timestamp and node id embedded in v1 UUIDs, validates batches with CI-friendly exit codes, and generates v1/v3/v4/v5 including deterministic name-based IDs. Zero dependencies, pure Python standard library. Backed by a 25-test unittest suite.",
+      tags: ["Python", "CLI"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/uuidq",
+      highlight: "UUID decoding",
+    },
+    {
       title: "semverq — Semantic Versioning CLI",
       blurb:
         "Parse, compare, sort, bump, and range-check Semantic Versions (SemVer 2.0.0) from the command line — precedence follows semver.org exactly, and range checks follow npm semantics: caret, tilde, wildcards, hyphen ranges, and OR groups, including the prerelease-exclusion rule. Pure Python standard library, no dependencies. Backed by a 31-test unittest suite.",
