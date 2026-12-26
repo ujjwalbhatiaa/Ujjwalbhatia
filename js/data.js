@@ -601,6 +601,24 @@ const DATA = {
       highlight: "UUID decoding",
     },
     {
+      title: "hashq — File Hash Compute & Verify CLI",
+      blurb:
+        "Compute and verify file hashes — md5, sha1, sha2, and blake2, stdin and string modes, sha256sum-style manifests with --check verification (OK/MISMATCH/MISSING, algorithm inferred from digest length), JSON output, and CI-friendly exit codes. Zero dependencies, pure Python standard library. Backed by a 16-test unittest suite.",
+      tags: ["Python", "CLI"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/hashq",
+      highlight: "Checksum verification",
+    },
+    {
+      title: "iniq — INI Config Query & Validate CLI",
+      blurb:
+        "Query and validate INI config files — get one value, list sections and keys, find a key across sections, --require checks for CI, key-level --diff between two configs, and JSON output. Zero dependencies, pure Python standard library. Backed by a 16-test unittest suite.",
+      tags: ["Python", "CLI"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/iniq",
+      highlight: "Config validation",
+    },
+    {
       title: "semverq — Semantic Versioning CLI",
       blurb:
         "Parse, compare, sort, bump, and range-check Semantic Versions (SemVer 2.0.0) from the command line — precedence follows semver.org exactly, and range checks follow npm semantics: caret, tilde, wildcards, hyphen ranges, and OR groups, including the prerelease-exclusion rule. Pure Python standard library, no dependencies. Backed by a 31-test unittest suite.",
