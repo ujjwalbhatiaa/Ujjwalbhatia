@@ -619,6 +619,24 @@ const DATA = {
       highlight: "Config validation",
     },
     {
+      title: "confq — TOML Config Query & Validate CLI",
+      blurb:
+        "Query, validate, and diff TOML config files — dotted-key get, key listing, required-key checks, and key-by-key diff, with JSON output and stdin support. Zero dependencies, pure Python standard library. Backed by a 20-test unittest suite.",
+      tags: ["Python", "CLI"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/confq",
+      highlight: "Config validation",
+    },
+    {
+      title: "jsonlq — JSON Lines Filter & Summarise CLI",
+      blurb:
+        "Filter and summarise JSON Lines files — validate with line numbers, count, filter by field value or existence, extract a field, and numeric stats, with JSON output and stdin support. Zero dependencies, pure Python standard library. Backed by a 21-test unittest suite.",
+      tags: ["Python", "CLI"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/jsonlq",
+      highlight: "JSON Lines filtering",
+    },
+    {
       title: "semverq — Semantic Versioning CLI",
       blurb:
         "Parse, compare, sort, bump, and range-check Semantic Versions (SemVer 2.0.0) from the command line — precedence follows semver.org exactly, and range checks follow npm semantics: caret, tilde, wildcards, hyphen ranges, and OR groups, including the prerelease-exclusion rule. Pure Python standard library, no dependencies. Backed by a 31-test unittest suite.",
