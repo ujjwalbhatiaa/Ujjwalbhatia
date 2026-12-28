@@ -637,6 +637,24 @@ const DATA = {
       highlight: "JSON Lines filtering",
     },
     {
+      title: "pathq — PATH Inspector & Cleaner CLI",
+      blurb:
+        "Inspect, clean, and query PATH-style variables — flag duplicate, empty, relative, and missing entries, print a deduped value to paste back into shell config, show every match for a command with shadowing, and diff two values. Zero dependencies, pure Python standard library. Backed by a 15-test unittest suite.",
+      tags: ["Python", "CLI"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/pathq",
+      highlight: "PATH diagnostics",
+    },
+    {
+      title: "sshconfigq — OpenSSH Config Resolve & Lint CLI",
+      blurb:
+        "Parse, list, resolve, and lint an OpenSSH client config — effective options per host using first-value-wins semantics, glob and negated Host patterns, accumulating options, and lint warnings for duplicate blocks, ignored repeats, missing identity files, and risky settings. Reads config only, never key material. Zero dependencies, pure Python standard library. Backed by a 12-test unittest suite.",
+      tags: ["Python", "CLI"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/sshconfigq",
+      highlight: "SSH config linting",
+    },
+    {
       title: "semverq — Semantic Versioning CLI",
       blurb:
         "Parse, compare, sort, bump, and range-check Semantic Versions (SemVer 2.0.0) from the command line — precedence follows semver.org exactly, and range checks follow npm semantics: caret, tilde, wildcards, hyphen ranges, and OR groups, including the prerelease-exclusion rule. Pure Python standard library, no dependencies. Backed by a 31-test unittest suite.",
