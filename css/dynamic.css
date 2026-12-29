@@ -16,3 +16,6 @@
 .gh-strip{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin-top:1rem;font-family:'JetBrains Mono',monospace;font-size:.76rem;color:var(--text-faint);letter-spacing:.02em}
 .gh-strip b{color:var(--text);font-weight:600}
 .gh-dot{width:7px;height:7px;border-radius:50%;background:#5eead4;box-shadow:0 0 8px rgba(94,234,212,.8);flex:0 0 auto}
+/* generic pill button (demo controls) - matches the recruiter bar pills */
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(94,234,212,.45);border-radius:999px;padding:8px 14px;background:rgba(7,17,31,.85);color:#e2e8f0;font:600 13px 'JetBrains Mono',monospace;cursor:pointer;text-decoration:none}
+.pill:hover{border-color:#5eead4;background:rgba(13,148,136,.25)}
