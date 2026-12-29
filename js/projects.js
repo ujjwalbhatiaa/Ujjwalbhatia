@@ -319,6 +319,23 @@ const PROJECT_FILTERS = [
     return all;
   }
 
+  /* -------------------------------------------------- live repo strip */
+  // One GitHub fetch feeds the whole page: the archive below and this strip.
+  // Other scripts can reuse window.GH_REPOS_PROMISE instead of fetching again.
+  function renderGhStrip(repos) {
+    const el = document.getElementById("gh-strip");
+    if (!el) return;
+    const stars = repos.reduce((total, repo) => total + (repo.stargazers_count || 0), 0);
+    const langs = {};
+    repos.forEach((repo) => {
+      if (repo.language) langs[repo.language] = (langs[repo.language] || 0) + 1;
+    });
+    const top = Object.keys(langs).sort((a, b) => langs[b] - langs[a]).slice(0, 3)
+      .map((lang) => lang + " ×" + langs[lang]).join(" · ");
+    el.innerHTML = '<span class="gh-dot"></span><span>Live from GitHub: <b>' + repos.length +
+      "</b> public repos · <b>" + stars + "</b> stars" + (top ? " · " + esc(top) : "") + "</span>";
+  }
+
   /* ----------------------------------------------------------- rendering */
   function reveal(root) {
     if (typeof window.observeReveals === "function") window.observeReveals(root);
@@ -460,12 +477,16 @@ const PROJECT_FILTERS = [
       });
     }
 
-    fetchAllRepos()
+    // One GitHub fetch for the whole page; other scripts reuse this promise.
+    const reposPromise = fetchAllRepos();
+    window.GH_REPOS_PROMISE = reposPromise;
+    reposPromise
       .then((repos) => {
         state.repos = repos;
         state.error = null;
         state.items = mergeRepos(curatedItems(), repos);
         renderArchive();
+        renderGhStrip(repos);
       })
       .catch((err) => {
         state.error = (err && err.message) || "request failed";

@@ -3,21 +3,8 @@
  const $=id=>document.getElementById(id);
  // Recruiter copy-email
  const copy=$('copy-email'); if(copy) copy.onclick=async()=>{await navigator.clipboard.writeText('ujjwalbhatia2819@gmail.com');copy.textContent='Copied ✓';setTimeout(()=>copy.textContent='Copy email',1600)};
- // Live GitHub (public API, cached 1h, graceful fallback)
- async function live(){
-  const el=$('live-github'); if(!el) return;
-  try{
-   let repos; const c=localStorage.getItem('gh-repos'); const t=+localStorage.getItem('gh-repos-t')||0;
-   if(c&&Date.now()-t<3600000) repos=JSON.parse(c);
-   else{const r=await fetch('https://api.github.com/users/ujjwalbhatiaa/repos?per_page=100&sort=updated'); if(!r.ok) throw 0; repos=await r.json(); localStorage.setItem('gh-repos',JSON.stringify(repos)); localStorage.setItem('gh-repos-t',Date.now())}
-   const stars=repos.reduce((a,r)=>a+(r.stargazers_count||0),0);
-   const langs={}; repos.forEach(r=>{if(r.language)langs[r.language]=(langs[r.language]||0)+1});
-   const top=Object.entries(langs).sort((a,b)=>b[1]-a[1]).slice(0,5).map(x=>x[0]+' ×'+x[1]).join(' · ');
-   const recent=repos.slice(0,5).map(r=>`<div><a href="${r.html_url}" target="_blank" rel="noopener">${r.name}</a> <small>${new Date(r.pushed_at).toLocaleDateString()}</small></div>`).join('');
-   el.innerHTML=`<div class="live-card"><div class="live-num">${repos.length}</div>public repos (live)</div><div class="live-card"><div class="live-num">${stars}</div>total stars</div><div class="live-card"><strong>Top languages</strong><p>${top}</p></div><div class="live-card"><strong>Recently shipped</strong>${recent}</div>`;
-  }catch(e){el.innerHTML='<div class="live-card">Live GitHub data unavailable right now — see <a href="https://github.com/ujjwalbhatiaa">github.com/ujjwalbhatiaa</a></div>'}
- }
- live();
+ // Repo stats come from js/projects.js (one GitHub fetch for the whole page,
+ // exposed as window.GH_REPOS_PROMISE). This file makes no GitHub API call.
  // tiny-redis / lsm-kv in-browser terminal
  const store=new Map(), out=$('kv-out'), inp=$('kv-in');
  function print(s){if(out){out.textContent+=s+'\n';out.scrollTop=out.scrollHeight}}
