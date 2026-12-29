@@ -55,7 +55,7 @@ Save the file and refresh the browser. That's it.
 
 - **Featured** — the `FEATURED_PROJECTS` block at the very top of the file. One object per card (`repo`, `title`, `sub`, `kind`, `blurb`, `metrics`, `tags`, `highlight`, optional `link`). Add, remove or reorder freely; the card links to `github.com/ujjwalbhatiaa/<repo>` and that repo is kept out of the archive automatically.
 - **Archive** — everything else, with a live search box and tag filters (Python, ML, Systems, Web, CLI & tools, Data). It fills itself from `https://api.github.com/users/ujjwalbhatiaa/repos` and merges the result with the hand-written `projects` in `data.js`, so a new public repo shows up without editing anything. If the API fails or rate-limits, it falls back to the hand-written list.
-- `PROJECT_EXCLUDE` in `js/projects.js` is a hard block list checked by repo name. `remote-job-asap` is on it and must stay there.
+- `PROJECT_EXCLUDE` in `js/projects.js` is a hard block list checked by repo name — anything on it never renders.
 
 ### Add your resume PDF
 Drop your resume file into the `portfolio/` folder and make sure the name matches `profile.resumeUrl` in `data.js` (default: `Ujjwal_Bhatia_Resume.pdf`). The "Resume ↗" button will then work.
