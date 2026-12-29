@@ -120,25 +120,8 @@
   });
 
   /* ------------------------------------------------------------- PROJECTS */
-  const projIcons = ["🧩", "✨", "🔬", "🤖", "📊", "⚡"];
-  const projectsGrid = $("#projects-grid");
-  D.projects.forEach((p, i) => {
-    const card = document.createElement("div");
-    card.className = "project-card";
-    card.setAttribute("data-reveal", "");
-    const tags = (p.tags || []).map((t) => `<span class="tag">${t}</span>`).join("");
-    let links = "";
-    if (p.link) links += `<a class="proj-link" href="${p.link}" target="_blank" rel="noopener">Live ↗</a>`;
-    if (p.repo) links += `<a class="proj-link" href="${p.repo}" target="_blank" rel="noopener">Code ↗</a>`;
-    card.innerHTML = `
-      <div class="proj-top"><span class="proj-icon">${projIcons[i % projIcons.length]}</span>
-        ${p.highlight ? `<span class="proj-highlight">${p.highlight}</span>` : ""}</div>
-      <h3>${p.title}</h3>
-      <p>${p.blurb}</p>
-      ${links ? `<div class="proj-links">${links}</div>` : ""}
-      <div class="tag-row">${tags}</div>`;
-    projectsGrid.appendChild(card);
-  });
+  // The Projects section (featured cards + searchable archive) is rendered by
+  // js/projects.js, which also merges in the live GitHub repo list.
 
   /* ---------------------------------------------------------- ACHIEVEMENTS */
   const achIcons = { crown: "👑", trophy: "🏆", star: "⭐", flask: "⚗️", medal: "🏅", shield: "🛡️" };
@@ -192,6 +175,10 @@
     });
   }, { threshold: 0.12 });
   $$("[data-reveal]").forEach((el) => revealObserver.observe(el));
+  // Let other scripts (js/projects.js) register cards rendered later.
+  window.observeReveals = function (root) {
+    $$("[data-reveal]", root || document).forEach((el) => revealObserver.observe(el));
+  };
 
   // Catch skill bars even if observed before children rendered
   const skillSection = $("#skills");
