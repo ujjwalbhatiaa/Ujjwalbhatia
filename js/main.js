@@ -279,7 +279,7 @@
       const cmd = input.value.trim().toLowerCase();
       input.value = "";
       if (!cmd) return;
-      print(`<span class="prompt">visitor@ujjwal:~$</span> ${cmd}`, "");
+      print(`<span class="prompt">visitor@ujjwal:~$</span> ${cmd.replace(/&/g,"&amp;").replace(/</g,"&lt;")}`, "");
       const fn = commands[cmd];
       if (!fn) { print(`command not found: ${cmd} — try <span class="hl">help</span>`); return; }
       const result = fn();

@@ -26,7 +26,7 @@
   let opened = false;
 
   function openChat() {
-    panel.classList.add("open");
+    panel.classList.add("open"); fab.style.display="none";
     panel.setAttribute("aria-hidden", "false");
     if (!opened) {
       opened = true;
@@ -36,7 +36,7 @@
     setTimeout(() => text.focus(), 300);
   }
   function closeChat() {
-    panel.classList.remove("open");
+    panel.classList.remove("open"); fab.style.display="";
     panel.setAttribute("aria-hidden", "true");
   }
 
