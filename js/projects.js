@@ -138,7 +138,7 @@ const FEATURED_PROJECTS = [
 
 /* Repos that must never render on the site. Checked by name, case-insensitive. */
 const PROJECT_EXCLUDE = [
-  "remote-job-asap", // private job-hunt repo — never publish, never touch
+  "remote-job-asap",
   "ujjwalbhatiaa", // profile README repo, not a project
 ];
 
