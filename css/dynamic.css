@@ -1,4 +1,4 @@
-.recruiter-bar{position:sticky;top:64px;z-index:40;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;padding:12px;margin:0 auto;max-width:1000px}
+.recruiter-bar{position:static;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;padding:10px 16px 14px;margin:0 auto;max-width:1000px}
 .recruiter-bar .pill{border:1px solid rgba(94,234,212,.45);border-radius:999px;padding:8px 14px;background:rgba(7,17,31,.85);color:#e2e8f0;font:600 13px 'JetBrains Mono',monospace;cursor:pointer;text-decoration:none}
 .live-grid,.cert-grid,.demo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
 .live-card,.cert-card,.demo-card{border:1px solid rgba(148,163,184,.25);border-radius:18px;padding:20px;background:rgba(15,23,42,.55)}
@@ -11,3 +11,8 @@
 .cmdk-box a{display:block;padding:10px;color:#e2e8f0;text-decoration:none}.cmdk-box a:hover{background:#1e293b}
 .dag-node{display:inline-block;border:1px solid #5eead4;border-radius:10px;padding:8px 10px;margin:6px;color:#e2e8f0;font-family:monospace}
 .dag-node.done{background:#134e4a}.dag-node.run{background:#1d4ed8}
+
+/* live repo strip (fed by js/projects.js - one GitHub fetch for the whole page) */
+.gh-strip{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin-top:1rem;font-family:'JetBrains Mono',monospace;font-size:.76rem;color:var(--text-faint);letter-spacing:.02em}
+.gh-strip b{color:var(--text);font-weight:600}
+.gh-dot{width:7px;height:7px;border-radius:50%;background:#5eead4;box-shadow:0 0 8px rgba(94,234,212,.8);flex:0 0 auto}
