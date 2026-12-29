@@ -5,6 +5,10 @@
   const D = window.DATA;
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  // Escape values that land in innerHTML. Data files and user input are data, not markup.
+  const esc = (v) => String(v == null ? "" : v).replace(/[&<>"']/g, (c) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+  }[c]));
 
   /* ---------------------------------------------------------- SVG ICONS */
   const ICONS = {
@@ -38,7 +42,7 @@
   const initials = P.name.split(" ").map((s) => s[0]).join("").slice(0, 2).toUpperCase();
   if (P.photo) {
     const mono = $("#about-monogram");
-    mono.outerHTML = `<img src="${P.photo}" alt="${P.name}" class="about-monogram" />`;
+    mono.outerHTML = `<img src="${esc(P.photo)}" alt="${esc(P.name)}" class="about-monogram" />`;
   } else {
     $("#about-monogram").textContent = initials;
   }
@@ -68,8 +72,8 @@
     div.className = "stat-card";
     div.setAttribute("data-reveal", "");
     div.innerHTML = `<div class="stat-icon">${statIcons[s.icon] || "✦"}</div>
-      <div class="stat-value gradient-text">${s.value}</div>
-      <div class="stat-label">${s.label}</div>`;
+      <div class="stat-value gradient-text">${esc(s.value)}</div>
+      <div class="stat-label">${esc(s.label)}</div>`;
     statsGrid.appendChild(div);
   });
 
@@ -88,11 +92,11 @@
     const card = document.createElement("div");
     card.className = "skill-card";
     card.setAttribute("data-reveal", "");
-    let html = `<h3><span class="sk-icon">${skIcons[obj.icon] || "✦"}</span>${cat}</h3>`;
+    let html = `<h3><span class="sk-icon">${skIcons[obj.icon] || "✦"}</span>${esc(cat)}</h3>`;
     obj.items.forEach((it) => {
       html += `<div class="skill-item">
-        <div class="sk-top"><span>${it.name}</span><span>${it.level}%</span></div>
-        <div class="sk-bar"><div class="sk-fill" data-level="${it.level}"></div></div>
+        <div class="sk-top"><span>${esc(it.name)}</span><span>${esc(it.level)}%</span></div>
+        <div class="sk-bar"><div class="sk-fill" data-level="${esc(it.level)}"></div></div>
       </div>`;
     });
     card.innerHTML = html;
@@ -105,14 +109,14 @@
     const item = document.createElement("div");
     item.className = "tl-item" + (e.current ? " current" : "");
     item.setAttribute("data-reveal", "");
-    const bullets = e.bullets.map((b) => `<li>${b}</li>`).join("");
-    const tags = (e.tags || []).map((t) => `<span class="tag">${t}</span>`).join("");
+    const bullets = e.bullets.map((b) => `<li>${esc(b)}</li>`).join("");
+    const tags = (e.tags || []).map((t) => `<span class="tag">${esc(t)}</span>`).join("");
     item.innerHTML = `<div class="tl-card">
       <div class="tl-head">
-        <div><span class="tl-role">${e.role}</span> ${e.current ? '<span class="badge-now">NOW</span>' : ""}<div class="tl-org">${e.org}</div></div>
-        <span class="tl-period">${e.start} — ${e.end}</span>
+        <div><span class="tl-role">${esc(e.role)}</span> ${e.current ? '<span class="badge-now">NOW</span>' : ""}<div class="tl-org">${esc(e.org)}</div></div>
+        <span class="tl-period">${esc(e.start)} — ${esc(e.end)}</span>
       </div>
-      <div class="tl-loc">${e.location}</div>
+      <div class="tl-loc">${esc(e.location)}</div>
       <ul class="tl-bullets">${bullets}</ul>
       <div class="tag-row">${tags}</div>
     </div>`;
@@ -131,7 +135,7 @@
     card.className = "ach-card";
     card.setAttribute("data-reveal", "");
     card.innerHTML = `<div class="ach-icon">${achIcons[a.icon] || "✦"}</div>
-      <div><h4>${a.title}</h4><p>${a.detail}</p><span class="ach-year">${a.year}</span></div>`;
+      <div><h4>${esc(a.title)}</h4><p>${esc(a.detail)}</p><span class="ach-year">${esc(a.year)}</span></div>`;
     achGrid.appendChild(card);
   });
 
@@ -141,8 +145,8 @@
     const card = document.createElement("div");
     card.className = "edu-card";
     card.setAttribute("data-reveal", "");
-    card.innerHTML = `<div><h3>${e.school}</h3><div class="edu-degree">${e.degree}</div>
-      <p>${e.location} · ${e.note}</p></div><span class="edu-period">${e.period}</span>`;
+    card.innerHTML = `<div><h3>${esc(e.school)}</h3><div class="edu-degree">${esc(e.degree)}</div>
+      <p>${esc(e.location)} · ${esc(e.note)}</p></div><span class="edu-period">${esc(e.period)}</span>`;
     eduList.appendChild(card);
   });
 
@@ -247,21 +251,21 @@
   <span class="hl">contact</span>    how to reach me
   <span class="hl">socials</span>    my links
   <span class="hl">clear</span>      clear the screen`,
-      whoami: () => `${D.profile.name} — ${D.profile.tagline}`,
+      whoami: () => `${esc(D.profile.name)} — ${esc(D.profile.tagline)}`,
       skills: () => {
         let out = "";
         Object.entries(D.skills).forEach(([c, o]) => {
-          out += `<span class="hl">${c}:</span> ${o.items.map((i) => i.name).join(", ")}\n`;
+          out += `<span class="hl">${esc(c)}:</span> ${esc(o.items.map((i) => i.name).join(", "))}\n`;
         });
         return out.trim();
       },
-      experience: () => D.experience.map((e) => `<span class="ok">${e.role}</span> @ ${e.org} (${e.start} — ${e.end})`).join("\n"),
-      projects: () => D.projects.map((p) => `<span class="hl">${p.title}</span> — ${p.blurb}`).join("\n\n"),
-      education: () => D.education.map((e) => `<span class="ok">${e.school}</span>: ${e.degree} (${e.period})`).join("\n"),
-      contact: () => `email: <span class="hl">${D.profile.email}</span>\nphone: ${D.profile.phone}\nlocation: ${D.profile.location}`,
+      experience: () => D.experience.map((e) => `<span class="ok">${esc(e.role)}</span> @ ${esc(e.org)} (${esc(e.start)} — ${esc(e.end)})`).join("\n"),
+      projects: () => D.projects.map((p) => `<span class="hl">${esc(p.title)}</span> — ${esc(p.blurb)}`).join("\n\n"),
+      education: () => D.education.map((e) => `<span class="ok">${esc(e.school)}</span>: ${esc(e.degree)} (${esc(e.period)})`).join("\n"),
+      contact: () => `email: <span class="hl">${esc(D.profile.email)}</span>\nphone: ${esc(D.profile.phone)}\nlocation: ${esc(D.profile.location)}`,
       socials: () => {
         const s = D.socials.filter((x) => x.url);
-        return s.length ? s.map((x) => `${x.name}: <span class="hl">${x.url}</span>`).join("\n") : "No social links added yet — add them in js/data.js";
+        return s.length ? s.map((x) => `${esc(x.name)}: <span class="hl">${esc(x.url)}</span>`).join("\n") : "No social links added yet — add them in js/data.js";
       },
       clear: () => "__CLEAR__",
     };
@@ -279,9 +283,9 @@
       const cmd = input.value.trim().toLowerCase();
       input.value = "";
       if (!cmd) return;
-      print(`<span class="prompt">visitor@ujjwal:~$</span> ${cmd.replace(/&/g,"&amp;").replace(/</g,"&lt;")}`, "");
+      print(`<span class="prompt">visitor@ujjwal:~$</span> ${esc(cmd)}`, "");
       const fn = commands[cmd];
-      if (!fn) { print(`command not found: ${cmd} — try <span class="hl">help</span>`); return; }
+      if (!fn) { print(`command not found: ${esc(cmd)} — try <span class="hl">help</span>`); return; }
       const result = fn();
       if (result === "__CLEAR__") { body.innerHTML = ""; return; }
       print(result);
