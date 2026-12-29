@@ -409,7 +409,9 @@ const PROJECT_FILTERS = [
     if (!grid) return;
     const featured = new Set(FEATURED_PROJECTS.map((f) => String(f.repo || "").toLowerCase()));
     const searching = state.query.trim() !== "" || state.filter !== "all";
-    const all = searching ? state.items.slice() : state.items.filter((item) => !featured.has(item.slug));
+    // Featured cards live above; the archive counts only "everything else" so the
+    // "N of M" line stays consistent whether or not a search or filter is active.
+    const all = state.items.filter((item) => !featured.has(item.slug));
     const query = state.query.trim().toLowerCase();
     const shown = all.filter((item) => {
       if (state.filter !== "all" && categoriesOf(item).indexOf(state.filter) === -1) return false;
