@@ -933,6 +933,526 @@ const DATA = {
       repo: "https://github.com/ujjwalbhatiaa/lsh-ann",
       highlight: "Measured recall, not claimed",
     },
+    {
+      title: "HeadwayLens",
+      blurb:
+        "Estimate passenger wait times and quantify the cost of uneven transit schedules from a CSV. Python, no dependencies.",
+      tags: ["Python"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/HeadwayLens",
+    },
+    {
+      title: "JoinTally",
+      blurb:
+        "Predict CSV join sizes, rank row expansion by key and enforce a left-join row budget. Python standard library only.",
+      tags: ["Python"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/JoinTally",
+    },
+    {
+      title: "Liveclip",
+      blurb:
+        "A local control panel and a YouTube trim box that runs on your own computer, with the original liveclip.py unchanged and MIT licensed.",
+      tags: ["Python"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/Liveclip",
+    },
+    {
+      title: "Ujjwalbhatia",
+      blurb:
+        "My Portfolio",
+      tags: ["JavaScript"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/Ujjwalbhatia",
+    },
+    {
+      title: "batchdag",
+      blurb:
+        "Plan parallel batches from a JSON dependency graph.",
+      tags: ["Python"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/batchdag",
+    },
+    {
+      title: "bloomkit",
+      blurb:
+        "Small dependency-free Bloom filter and counting Bloom filter in Python, with tests.",
+      tags: ["Python"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/bloomkit",
+    },
+    {
+      title: "bloomset",
+      blurb:
+        "Deterministic Bloom filter in pure Python: approximate membership, sizing, merge, portable snapshots, CLI and tests.",
+      tags: ["Python"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/bloomset",
+    },
+    {
+      title: "calibins",
+      blurb:
+        "Summarize binary forecast calibration with reliability bins, Brier score, and expected calibration error.",
+      tags: ["Python"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/calibins",
+    },
+    {
+      title: "clearpath",
+      blurb:
+        "AI copilot for international students in Canada -- classifies job postings for sponsorship likelihood and IRCC work-eligibility signals, grounded in cited canada.ca rules.",
+      tags: ["Python"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/clearpath",
+    },
+    {
+      title: "cronnext",
+      blurb:
+        "Dependency-free Python module that computes next run times for 5-field cron expressions",
+      tags: ["Python"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/cronnext",
+    },
+    {
+      title: "csv-join-audit",
+      blurb:
+        "Audit CSV join cardinality and detect duplicate keys before joining. Python standard library only.",
+      tags: ["Python"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/csv-join-audit",
+    },
+    {
+      title: "csv-snapshot-delta",
+      blurb:
+        "A tested Python CLI for comparing CSV snapshots by stable keys. AI-assisted portfolio demo.",
+      tags: ["Python"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/csv-snapshot-delta",
+    },
+    {
+      title: "csvfold",
+      blurb:
+        "A dependency-free Python tool for grouping CSV rows and computing counts and decimal totals.",
+      tags: ["Python"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/csvfold",
+    },
+    {
+      title: "dagplan",
+      blurb:
+        "Dependency-aware task planning in Python: topological order, parallel levels, critical path and cycle detection.",
+      tags: ["Python"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/dagplan",
+    },
+    {
+      title: "dagrunner",
+      blurb:
+        "DAG workflow execution engine from scratch in Python: parallel scheduling, retries with backoff, timeouts, persistent resume",
+      tags: ["Python"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/dagrunner",
+    },
+    {
+      title: "deporder",
+      blurb:
+        "Deterministic dependency build order with cycle reporting. Standard library only, 21 tests.",
+      tags: ["Python"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/deporder",
+    },
+    {
+      title: "diffpatch",
+      blurb:
+        "Dependency-free unified-diff generator and applier in pure Python, with CLI and strict error checking",
+      tags: ["Python"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/diffpatch",
+    },
+    {
+      title: "dsukit",
+      blurb:
+        "Disjoint-set union (union-find) in pure Python with a small CLI: path compression, union by size, edge-list components, round-trip tests.",
+      tags: ["Python"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/dsukit",
+    },
+    {
+      title: "editdist",
+      blurb:
+        "Dependency-free Python string alignment and typo suggestions: Levenshtein, restricted Damerau, deterministic traceback, and exhaustive-oracle tests.",
+      tags: ["Python"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/editdist",
+    },
+    {
+      title: "eventsession",
+      blurb:
+        "A Python CLI that groups timestamped events into sessions using an inactivity threshold.",
+      tags: ["Python"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/eventsession",
+    },
+    {
+      title: "expense-analyzer",
+      blurb:
+        "A tiny, dependency-free personal expense analyzer in pure Python: point it at a CSV of bank or credit-card transactions and get monthly summaries and spending by category.",
+      tags: ["Python"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/expense-analyzer",
+    },
+    {
+      title: "fenwicktree",
+      blurb:
+        "Dependency-free Fenwick tree (binary indexed tree) in Python with prefix/range sums and lower_bound.",
+      tags: ["Python"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/fenwicktree",
+    },
+    {
+      title: "fold-gap-planner",
+      blurb:
+        "Plan chronological validation folds with an explicit gap and grouped timestamps.",
+      tags: ["Python"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/fold-gap-planner",
+    },
+    {
+      title: "gapminutes",
+      blurb:
+        "Find free windows in a same-day schedule with a dependency-free Python CLI",
+      tags: ["Python"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/gapminutes",
+    },
+    {
+      title: "globmatch",
+      blurb:
+        "Git-style glob matcher with ** and {a,b} support, dotfile rule, and a CLI. Standard library only, 18 tests.",
+      tags: ["Python"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/globmatch",
+    },
+    {
+      title: "gradecalc",
+      blurb:
+        "Python CLI that computes a weighted course grade from a CSV and what you need on the final.",
+      tags: ["Python"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/gradecalc",
+    },
+    {
+      title: "hashring",
+      blurb:
+        "Consistent hash ring in pure Python: virtual nodes, weights, replica lookup, small CLI. Standard library only.",
+      tags: ["Python"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/hashring",
+    },
+    {
+      title: "headinglint",
+      blurb:
+        "Check Markdown headings for skipped levels and duplicate anchors",
+      tags: ["Python"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/headinglint",
+    },
+    {
+      title: "huffpack",
+      blurb:
+        "Huffman coding in pure Python with a small CLI: deterministic code tables, exact bit-length framing, round-trip tests.",
+      tags: ["Python"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/huffpack",
+    },
+    {
+      title: "india-trip-hotels",
+      blurb:
+        "Hotel options for a couple's India pilgrimage trip, Nov 30 to Dec 9, 2026 (Bhubaneswar, Puri, Kashi, Ayodhya)",
+      tags: [],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/india-trip-hotels",
+    },
+    {
+      title: "intervalfold",
+      blurb:
+        "Merge overlapping or touching intervals from CSV with exact decimal comparisons.",
+      tags: ["Python"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/intervalfold",
+    },
+    {
+      title: "intervalpick",
+      blurb:
+        "Python CLI for maximum-weight scheduling of nonoverlapping intervals",
+      tags: ["Python"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/intervalpick",
+    },
+    {
+      title: "inventorydiff",
+      blurb:
+        "A Python CLI for comparing two inventory snapshots and reporting signed SKU changes.",
+      tags: ["Python"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/inventorydiff",
+    },
+    {
+      title: "job-dedup",
+      blurb:
+        "Find duplicate job postings across CSV exports (Python, stdlib only)",
+      tags: ["Python"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/job-dedup",
+    },
+    {
+      title: "jsonl-shape",
+      blurb:
+        "Profile JSONL field types and compare the observed shape of two exports.",
+      tags: ["Python"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/jsonl-shape",
+    },
+    {
+      title: "junit-flake-ledger",
+      blurb:
+        "Compare independent JUnit XML reports to find tests with mixed results.",
+      tags: ["Python"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/junit-flake-ledger",
+    },
+    {
+      title: "label-agreement",
+      blurb:
+        "Compare two sets of categorical labels with a confusion matrix and Cohen's kappa. Python standard library only.",
+      tags: ["Python"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/label-agreement",
+    },
+    {
+      title: "ledgercheck",
+      blurb:
+        "Dependency-free validator for double-entry plain-text journals: balance checks per commodity and per-account totals.",
+      tags: ["Python"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/ledgercheck",
+    },
+    {
+      title: "lrukit",
+      blurb:
+        "LRU cache with optional per-entry TTL, hit stats and a memoize decorator, in pure Python with unit tests.",
+      tags: ["Python"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/lrukit",
+    },
+    {
+      title: "lsh-ann",
+      blurb:
+        "Approximate nearest-neighbour search for cosine similarity with random-hyperplane LSH, in pure Python, with a measured recall harness.",
+      tags: ["Python"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/lsh-ann",
+    },
+    {
+      title: "lsm-kv",
+      blurb:
+        "Log-structured merge-tree key-value store from scratch in Python: WAL crash recovery, SSTables, bloom filters, size-tiered compaction",
+      tags: ["Python"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/lsm-kv",
+    },
+    {
+      title: "paretoq",
+      blurb:
+        "Find non-dominated choices across numeric CSV objectives. Exact decimal comparisons, configurable directions, and stable output order.",
+      tags: ["Python"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/paretoq",
+    },
+    {
+      title: "portstats",
+      blurb:
+        "Portfolio statistics from plain CSV prices: returns, volatility, Sharpe, max drawdown, beta and correlation. Pure Python, stdlib only, with tests.",
+      tags: ["Python"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/portstats",
+    },
+    {
+      title: "queue-flow-sim",
+      blurb:
+        "Simulate a first-come, first-served queue and compare wait times for different server counts. Python standard library only.",
+      tags: ["Python"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/queue-flow-sim",
+    },
+    {
+      title: "raft-log",
+      blurb:
+        "A small, dependency-free Raft consensus implementation in Python with a deterministic in-process cluster test suite.",
+      tags: ["Python"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/raft-log",
+    },
+    {
+      title: "ratelimitkit",
+      blurb:
+        "Rate limiters in Python with an injectable clock: token bucket, fixed window and exact sliding window log, plus a CLI and tests. Stdlib only.",
+      tags: ["Python"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/ratelimitkit",
+    },
+    {
+      title: "reservoir-rows",
+      blurb:
+        "Sample CSV rows uniformly in one pass with bounded memory.",
+      tags: ["Python"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/reservoir-rows",
+    },
+    {
+      title: "retrykit",
+      blurb:
+        "Small Python retry decorator with exponential backoff and jitter",
+      tags: ["Python"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/retrykit",
+    },
+    {
+      title: "roomfit-assignment",
+      blurb:
+        "Match simultaneous events to compatible rooms with a maximum-cardinality assignment.",
+      tags: ["Python"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/roomfit-assignment",
+    },
+    {
+      title: "roundalloc",
+      blurb:
+        "Split integer budgets into weighted whole-number shares with exact totals.",
+      tags: ["Python"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/roundalloc",
+    },
+    {
+      title: "rubriclint",
+      blurb:
+        "Validate scoring totals and criteria in JSON rubrics with a dependency-free Python CLI.",
+      tags: ["Python"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/rubriclint",
+    },
+    {
+      title: "schema-drift-cli",
+      blurb:
+        "Detect observed structural changes between two newline-delimited JSON snapshots, for example before and after an ETL deployment. No packages, network calls or credentials needed; requires Node.js 18+.",
+      tags: ["JavaScript"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/schema-drift-cli",
+    },
+    {
+      title: "semverkit",
+      blurb:
+        "Parse, compare, sort, bump and range-check Semantic Versions 2.0.0 in Python: library and CLI, stdlib only, with tests.",
+      tags: ["Python"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/semverkit",
+    },
+    {
+      title: "skiplistkit",
+      blurb:
+        "Dependency-free sorted map in Python backed by a skip list, with range, floor and ceiling queries.",
+      tags: ["Python"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/skiplistkit",
+    },
+    {
+      title: "spanfold",
+      blurb:
+        "Dependency-free JSONL trace analyzer that reports elapsed and overlap-aware self time per span.",
+      tags: ["Python"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/spanfold",
+    },
+    {
+      title: "splitwindow",
+      blurb:
+        "Plan expanding and rolling walk-forward validation with gap-aware index ranges.",
+      tags: ["Python"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/splitwindow",
+    },
+    {
+      title: "stream-water-levels",
+      blurb:
+        "Summarize irregular water-level readings with time weighting and explicit missing coverage.",
+      tags: ["Python"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/stream-water-levels",
+    },
+    {
+      title: "sudoku-solver",
+      blurb:
+        "Solve, validate, and generate Sudoku puzzles in pure Python with no dependencies.",
+      tags: ["Python"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/sudoku-solver",
+    },
+    {
+      title: "textmilestones",
+      blurb:
+        "Locate word-count milestones in plain-text files with Python",
+      tags: ["Python"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/textmilestones",
+    },
+    {
+      title: "tiledroute",
+      blurb:
+        "Find a low-cost route through a weighted text grid with obstacles.",
+      tags: ["Python"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/tiledroute",
+    },
+    {
+      title: "tinydiff",
+      blurb:
+        "A small line-based diff tool in pure Python using longest common subsequence, with tests.",
+      tags: ["Python"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/tinydiff",
+    },
+    {
+      title: "todoscan",
+      blurb:
+        "Find TODO / FIXME / HACK / XXX markers hiding in a source tree. Zero dependencies, one file.",
+      tags: ["Python"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/todoscan",
+    },
+    {
+      title: "treediff",
+      blurb:
+        "Compare two directory trees by SHA-256 content and report added, removed and modified files, with ignore globs and CI-friendly exit codes.",
+      tags: ["Python"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/treediff",
+    },
+    {
+      title: "triecomplete",
+      blurb:
+        "Dependency-free trie autocomplete with frequency-ranked suggestions and a CLI (Python, stdlib only)",
+      tags: ["Python"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/triecomplete",
+    },
+    {
+      title: "ttlru",
+      blurb:
+        "Bounded LRU cache with per-entry TTL, monotonic time, statistics and deterministic tests. Pure Python, no dependencies.",
+      tags: ["Python"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/ttlru",
+    },
   ],
 
   /* ----------------------------------------------------------- ACHIEVEMENTS */
