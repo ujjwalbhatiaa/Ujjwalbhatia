@@ -5,10 +5,6 @@
   const D = window.DATA;
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-  // Escape values that land in innerHTML. Data files and user input are data, not markup.
-  const esc = (v) => String(v == null ? "" : v).replace(/[&<>"']/g, (c) => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
-  }[c]));
 
   /* ---------------------------------------------------------- SVG ICONS */
   const ICONS = {
@@ -19,6 +15,18 @@
     briefcase: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>',
   };
   function iconFor(name) { return ICONS[name] || ICONS.code; }
+  const esc = (v) => String(v == null ? "" : v).replace(/[&<>"']/g, (c) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+  }[c]));
+  // Only http(s)/mailto/relative URLs may become links (no javascript:/data:).
+  function safeUrl(value) {
+    const raw = String(value || "").trim();
+    if (!raw) return "";
+    try {
+      const url = new URL(raw, window.location.href);
+      return ["https:", "http:", "mailto:"].includes(url.protocol) ? url.href : "";
+    } catch (e) { return ""; }
+  }
 
   /* ----------------------------------------------------- POPULATE PROFILE */
   const P = D.profile;
@@ -31,18 +39,18 @@
   document.title = `${P.name} — AI & Computing Science`;
 
   // Email links
-  $("#contact-email").href = "mailto:" + P.email;
+  $("#contact-email").href = safeUrl("mailto:" + P.email);
   $("#contact-email").textContent = P.email;
 
   // Resume button (hide if file not provided)
   const resumeBtn = $("#hero-resume");
-  if (P.resumeUrl) { resumeBtn.href = P.resumeUrl; } else { resumeBtn.style.display = "none"; }
+  if (safeUrl(P.resumeUrl)) { resumeBtn.href = safeUrl(P.resumeUrl); } else { resumeBtn.style.display = "none"; }
 
   // Monogram / photo
   const initials = P.name.split(" ").map((s) => s[0]).join("").slice(0, 2).toUpperCase();
   if (P.photo) {
     const mono = $("#about-monogram");
-    mono.outerHTML = `<img src="${esc(P.photo)}" alt="${esc(P.name)}" class="about-monogram" />`;
+    const img = document.createElement("img"); img.src = safeUrl(P.photo); img.alt = P.name; img.className = "about-monogram"; mono.replaceWith(img);
   } else {
     $("#about-monogram").textContent = initials;
   }
@@ -50,13 +58,13 @@
   /* ------------------------------------------------------------- SOCIALS */
   function renderSocials(container) {
     container.innerHTML = "";
-    D.socials.filter((s) => s.url).forEach((s) => {
+    D.socials.filter((s) => safeUrl(s.url)).forEach((s) => {
       const a = document.createElement("a");
       a.className = "social-btn";
-      a.href = s.url;
+      a.href = safeUrl(s.url); if (!a.href) return;
       a.title = s.name;
       a.setAttribute("aria-label", s.name);
-      if (!s.url.startsWith("mailto:")) { a.target = "_blank"; a.rel = "noopener"; }
+      if (!s.url.startsWith("mailto:")) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
       a.innerHTML = iconFor(s.icon);
       container.appendChild(a);
     });
@@ -255,7 +263,7 @@
       skills: () => {
         let out = "";
         Object.entries(D.skills).forEach(([c, o]) => {
-          out += `<span class="hl">${esc(c)}:</span> ${esc(o.items.map((i) => i.name).join(", "))}\n`;
+          out += `<span class="hl">${esc(c)}:</span> ${o.items.map((i) => esc(i.name)).join(", ")}\n`;
         });
         return out.trim();
       },

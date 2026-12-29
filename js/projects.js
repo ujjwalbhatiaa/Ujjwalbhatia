@@ -138,7 +138,7 @@ const FEATURED_PROJECTS = [
 
 /* Repos that must never render on the site. Checked by name, case-insensitive. */
 const PROJECT_EXCLUDE = [
-  "remote-job-asap",
+  "remote-job-asap", // private job-hunt repo — never publish, never touch
   "ujjwalbhatiaa", // profile README repo, not a project
 ];
 
@@ -170,6 +170,17 @@ const PROJECT_FILTERS = [
     return String(value == null ? "" : value).replace(/[&<>"']/g, (c) => ({
       "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
     }[c]));
+  }
+
+  // Only http(s) URLs may become links. This rejects javascript:/data:/
+  // vbscript: URLs that could otherwise arrive via a repo homepage field.
+  function safeUrl(value) {
+    const raw = String(value || "").trim();
+    if (!raw) return "";
+    try {
+      const url = new URL(raw, window.location.href);
+      return (url.protocol === "https:" || url.protocol === "http:") ? url.href : "";
+    } catch (e) { return ""; }
   }
 
   function slugOf(project) {
@@ -302,8 +313,8 @@ const PROJECT_FILTERS = [
         title: repo.name,
         blurb: repo.description || "",
         tags: tagsFromRepo(repo),
-        repo: repo.html_url || "https://github.com/" + GH_USER + "/" + repo.name,
-        link: repo.homepage || "",
+        repo: safeUrl(repo.html_url) || "https://github.com/" + GH_USER + "/" + encodeURIComponent(repo.name),
+        link: safeUrl(repo.homepage),
         highlight: "",
         language: repo.language || "",
         updated: repo.updated_at || "",
@@ -319,7 +330,7 @@ const PROJECT_FILTERS = [
   async function fetchAllRepos() {
     const all = [];
     for (let page = 1; page <= 5; page += 1) {
-      const res = await fetch(API + page, { headers: { Accept: "application/vnd.github+json" } });
+      const res = await fetch(API + page, { headers: { Accept: "application/vnd.github+json" }, credentials: "omit", referrerPolicy: "no-referrer" });
       if (!res.ok) throw new Error("GitHub API " + res.status);
       const batch = await res.json();
       if (!Array.isArray(batch) || batch.length === 0) break;
@@ -335,7 +346,7 @@ const PROJECT_FILTERS = [
   function renderGhStrip(repos) {
     const el = document.getElementById("gh-strip");
     if (!el) return;
-    const stars = repos.reduce((total, repo) => total + (repo.stargazers_count || 0), 0);
+    const stars = repos.reduce((total, repo) => total + (Number.isFinite(+repo.stargazers_count) ? +repo.stargazers_count : 0), 0);
     const langs = {};
     repos.forEach((repo) => {
       if (repo.language) langs[repo.language] = (langs[repo.language] || 0) + 1;
@@ -358,7 +369,8 @@ const PROJECT_FILTERS = [
     FEATURED_PROJECTS.forEach((featured) => {
       const slug = String(featured.repo || "").toLowerCase();
       if (excluded.has(slug)) return;
-      const repoUrl = featured.repoUrl || "https://github.com/" + GH_USER + "/" + featured.repo;
+      const repoUrl = safeUrl(featured.repoUrl) || "https://github.com/" + GH_USER + "/" + encodeURIComponent(featured.repo);
+      const liveUrl = safeUrl(featured.link);
       const metrics = (featured.metrics || []).slice(0, 3)
         .map((m) => '<div class="feat-metric"><b>' + esc(m[0]) + "</b><span>" + esc(m[1]) + "</span></div>")
         .join("");
@@ -376,9 +388,9 @@ const PROJECT_FILTERS = [
         (metrics ? '<div class="feat-metrics">' + metrics + "</div>" : "") +
         '<div class="tag-row">' + tags + "</div>" +
         '<div class="feat-links">' +
-        '<a class="proj-link" href="' + esc(repoUrl) + '" target="_blank" rel="noopener">Code ↗</a>' +
-        (featured.link
-          ? '<a class="proj-link" href="' + esc(featured.link) + '" target="_blank" rel="noopener">Live ↗</a>'
+        '<a class="proj-link" href="' + esc(repoUrl) + '" target="_blank" rel="noopener noreferrer">Code ↗</a>' +
+        (liveUrl
+          ? '<a class="proj-link" href="' + esc(liveUrl) + '" target="_blank" rel="noopener noreferrer">Live ↗</a>'
           : "") +
         "</div>";
       grid.appendChild(card);
@@ -387,13 +399,13 @@ const PROJECT_FILTERS = [
   }
 
   function rowFor(item) {
-    const href = item.repo || item.link || "";
+    const href = safeUrl(item.repo) || safeUrl(item.link);
     const el = document.createElement(href ? "a" : "div");
     el.className = "arc-row";
     if (href) {
       el.href = href;
       el.target = "_blank";
-      el.rel = "noopener";
+      el.rel = "noopener noreferrer";
     }
     const tags = item.tags.slice(0, 2).map((t) => "<span>" + esc(t) + "</span>").join("");
     el.innerHTML =
