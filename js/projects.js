@@ -41,28 +41,6 @@ const FEATURED_PROJECTS = [
     link: "",
   },
   {
-    repo: "lsm-kv",
-    title: "lsm-kv",
-    sub: "LSM-tree key-value store with crash recovery",
-    kind: "Storage",
-    blurb: "Write-ahead log with CRC-checked recovery, memtable flush to SSTables, sparse indexes and bloom filters, tombstones, range scans, and compaction — a real storage engine, tested end to end.",
-    metrics: [["28/28", "tests passing"], ["WAL+CRC", "crash recovery"]],
-    tags: ["Python", "Systems", "Databases", "Storage"],
-    highlight: "Newest",
-    link: "",
-  },
-  {
-    repo: "dagrunner",
-    title: "dagrunner",
-    sub: "DAG workflow engine with parallel execution",
-    kind: "Systems",
-    blurb: "Cycle detection, a bounded parallel worker pool, retry with backoff, per-task timeouts, failure skip-propagation, and persistent resume so an interrupted run picks up where it stopped.",
-    metrics: [["24/24", "tests passing"], ["parallel", "bounded pool"]],
-    tags: ["Python", "Systems", "Concurrency", "Testing"],
-    highlight: "Newest",
-    link: "",
-  },
-  {
     repo: "raft-log",
     title: "raft-log",
     sub: "Raft consensus, from scratch",
@@ -123,6 +101,18 @@ const FEATURED_PROJECTS = [
     link: "https://ujjwalbhatiaa.github.io/study-group-matcher/",
   },
   {
+    repo: "kv-store",
+    title: "kv-store",
+    sub: "Log-structured key-value store",
+    kind: "Storage",
+    blurb:
+      "An append-only log for durable writes, an in-memory hash index for O(1) reads, tombstone deletes, and crash recovery that replays the log and truncates a torn tail. The Bitcask shape, benchmarked and tested rather than assumed.",
+    metrics: [["784k/s", "reads"], ["1.5k/s", "fsync'd writes"]],
+    tags: ["Python", "Systems", "Databases"],
+    highlight: "Crash-safe",
+    link: "",
+  },
+  {
     repo: "rag-from-scratch",
     title: "rag-from-scratch",
     sub: "Retrieval-augmented generation, no frameworks",
@@ -163,7 +153,7 @@ const PROJECT_FILTERS = [
   const API = "https://api.github.com/users/" + GH_USER + "/repos?per_page=100&page=";
   const excluded = new Set(PROJECT_EXCLUDE.map((s) => String(s).toLowerCase()));
 
-  const state = { filter: "all", query: "", repos: null, error: null, items: [], limit: 24 };
+  const state = { filter: "all", query: "", repos: null, error: null, items: [] };
 
   /* ------------------------------------------------------------- helpers */
   function esc(value) {
@@ -179,32 +169,46 @@ const PROJECT_FILTERS = [
   }
 
   /* ------------------------------------------------ archive tag + filters */
+  // Filters look at the tags, the repo name, the language and the description,
+  // so a repo tagged only "Python" still lands under Systems / ML / Web when it is one.
   const CAT_RULES = {
-    python: [/python/i, /numpy/i, /pandas/i, /pytest/i, /scikit/i, /torch/i],
+    python: [/\bpython\b/i, /\bnumpy\b/i, /\bpandas\b/i, /\bpytest\b/i, /\bscikit\b/i, /\bpytorch\b/i, /\bunittest\b/i],
     ml: [
-      /machine learning/i, /^ml$/i, /deep learning/i, /neural/i, /nlp/i,
-      /information retrieval/i, /llm/i, /data science/i, /tf-idf/i,
-      /probability/i, /vector search/i, /backprop/i, /classification/i,
-      /forecast/i, /embedding/i, /regression/i,
+      /\bmachine learning\b/i, /\bml\b/i, /\bdeep learning\b/i, /\bneural\b/i, /\bnlp\b/i,
+      /\blanguage model\b/i, /\bn-gram\b/i, /\bembedding/i, /\bretrieval\b/i, /\bbm25\b/i,
+      /\btf-idf\b/i, /\bclassif/i, /\bregression\b/i, /\bcalibrat/i, /\bforecast/i,
+      /\bpredict/i, /\btraining\b/i, /\bgradient\b/i, /\bbackprop/i, /\blsh\b/i,
+      /nearest.neighbou?r/i, /\bcosine\b/i, /\bperplexity\b/i, /\bcluster/i, /\bbayes/i,
+      /\bstatistic/i, /\bprobabilit/i, /\bsgd\b/i,
     ],
     systems: [
-      /systems?/i, /databases?/i, /networking/i, /data structures/i,
-      /distributed/i, /consensus/i, /concurrency/i, /security/i, /compiler/i,
-      /operating/i, /storage/i,
+      /\bdistributed\b/i, /\bconsensus\b/i, /\braft\b/i, /\bredis\b/i, /\bkey-value\b/i,
+      /\bkv-store\b/i, /\blog-structured\b/i, /\bcrash/i, /\bbloom\b/i, /\bhash ring\b/i,
+      /consistent hash/i, /\blru\b/i, /\bcache/i, /\bttl\b/i, /\btrie\b/i, /skip.?list/i,
+      /\bfenwick\b/i, /union.?find/i, /\bdisjoint\b/i, /\bheap\b/i, /\bdag\b/i,
+      /schedul/i, /\bconcurren/i, /\bthread/i, /\bsocket/i, /\bprotocol\b/i, /\bstorage\b/i,
+      /\bdatabase/i, /\bindex(es|ing)?\b/i, /\bcompress/i, /\bhuffman\b/i, /\bpars(e|er|ing)\b/i,
+      /compiler|interpreter/i, /\bmemory\b/i, /file ?system/i, /encrypt|jwt|crypto|password/i,
     ],
     web: [
-      /javascript/i, /typescript/i, /web/i, /ui\/ux/i, /html/i, /css/i,
-      /fastapi/i, /react/i, /frontend/i, /backend/i, /^api$/i,
+      /\bjavascript\b/i, /\btypescript\b/i, /\bhtml\b/i, /\bcss\b/i, /\bweb\b/i,
+      /\breact\b/i, /\bfastapi\b/i, /\bhttp server\b/i, /\bui\b/i, /\bfrontend|backend\b/i,
+      /\bbrowser\b/i, /\bdom\b/i,
     ],
-    cli: [/^cli$/i, /command line/i, /tools?$/i],
-    data: [/^data$/i, /csv/i, /sql/i, /json/i, /etl/i, /pipeline/i],
+    cli: [/\bcli\b/i, /command.line/i],
+    data: [
+      /\bcsv\b/i, /\bjson/i, /\bsql/i, /\btoml\b/i, /\byaml\b/i, /\bxml\b/i, /\bini\b/i,
+      /\bdata\b/i, /\betl\b/i, /\bpipeline\b/i, /\bparquet\b/i, /\bdataset\b/i,
+    ],
   };
 
   function categoriesOf(item) {
-    const hay = (item.tags || []).concat(item.language ? [item.language] : []);
+    const hay = item._hay || (item._hay = [
+      item.title, item.name, item.slug, (item.tags || []).join(" "), item.language || "", item.blurb || "",
+    ].join(" ").toLowerCase());
     const out = [];
     Object.keys(CAT_RULES).forEach((cat) => {
-      if (hay.some((tag) => CAT_RULES[cat].some((re) => re.test(String(tag))))) out.push(cat);
+      if (CAT_RULES[cat].some((re) => re.test(hay))) out.push(cat);
     });
     return out;
   }
@@ -315,6 +319,23 @@ const PROJECT_FILTERS = [
     return all;
   }
 
+  /* -------------------------------------------------- live repo strip */
+  // One GitHub fetch feeds the whole page: the archive below and this strip.
+  // Other scripts can reuse window.GH_REPOS_PROMISE instead of fetching again.
+  function renderGhStrip(repos) {
+    const el = document.getElementById("gh-strip");
+    if (!el) return;
+    const stars = repos.reduce((total, repo) => total + (repo.stargazers_count || 0), 0);
+    const langs = {};
+    repos.forEach((repo) => {
+      if (repo.language) langs[repo.language] = (langs[repo.language] || 0) + 1;
+    });
+    const top = Object.keys(langs).sort((a, b) => langs[b] - langs[a]).slice(0, 3)
+      .map((lang) => lang + " ×" + langs[lang]).join(" · ");
+    el.innerHTML = '<span class="gh-dot"></span><span>Live from GitHub: <b>' + repos.length +
+      "</b> public repos · <b>" + stars + "</b> stars" + (top ? " · " + esc(top) : "") + "</span>";
+  }
+
   /* ----------------------------------------------------------- rendering */
   function reveal(root) {
     if (typeof window.observeReveals === "function") window.observeReveals(root);
@@ -377,8 +398,7 @@ const PROJECT_FILTERS = [
     const grid = document.getElementById("archive-grid");
     if (!grid) return;
     const featured = new Set(FEATURED_PROJECTS.map((f) => String(f.repo || "").toLowerCase()));
-    const searching = state.query.trim() !== "" || state.filter !== "all";
-    const all = searching ? state.items.slice() : state.items.filter((item) => !featured.has(item.slug));
+    const all = state.items.filter((item) => !featured.has(item.slug));
     const query = state.query.trim().toLowerCase();
     const shown = all.filter((item) => {
       if (state.filter !== "all" && categoriesOf(item).indexOf(state.filter) === -1) return false;
@@ -387,21 +407,13 @@ const PROJECT_FILTERS = [
       return hay.indexOf(query) !== -1;
     });
 
-    const visible = searching ? shown : shown.slice(0, state.limit);
     const frag = document.createDocumentFragment();
-    visible.forEach((item) => frag.appendChild(rowFor(item)));
-    if (!searching && shown.length > visible.length) {
-      const more = document.createElement("button");
-      more.type = "button"; more.className = "chip archive-more";
-      more.textContent = "Show all " + shown.length + " projects ↓";
-      more.addEventListener("click", () => { state.limit = shown.length; renderArchive(); });
-      frag.appendChild(more);
-    }
+    shown.forEach((item) => frag.appendChild(rowFor(item)));
     grid.innerHTML = "";
     grid.appendChild(frag);
 
     const count = document.getElementById("archive-count");
-    if (count) count.textContent = (searching ? shown.length : Math.min(state.limit, shown.length)) + " of " + all.length + " projects";
+    if (count) count.textContent = shown.length + " of " + all.length + " projects";
 
     const empty = document.getElementById("archive-empty");
     if (empty) empty.hidden = shown.length > 0;
@@ -465,12 +477,16 @@ const PROJECT_FILTERS = [
       });
     }
 
-    fetchAllRepos()
+    // One GitHub fetch for the whole page; other scripts reuse this promise.
+    const reposPromise = fetchAllRepos();
+    window.GH_REPOS_PROMISE = reposPromise;
+    reposPromise
       .then((repos) => {
         state.repos = repos;
         state.error = null;
         state.items = mergeRepos(curatedItems(), repos);
         renderArchive();
+        renderGhStrip(repos);
       })
       .catch((err) => {
         state.error = (err && err.message) || "request failed";
