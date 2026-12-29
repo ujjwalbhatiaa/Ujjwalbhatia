@@ -116,8 +116,34 @@
       <div class="section-head" data-reveal>
         <span class="section-kicker">04 — Projects</span>
         <h2 class="section-title">Things I've built</h2>
+        <p class="section-desc">The work I'd show first, then every public repo I've shipped — searchable and filterable.</p>
       </div>
-      <div class="projects-grid" id="projects-grid"></div>
+
+      <!-- Featured: curated in js/projects.js -->
+      <div class="subsection-head" data-reveal>
+        <h3 class="subsection-title">Featured</h3>
+        <span class="subsection-note">Hand-picked</span>
+      </div>
+      <div class="featured-grid" id="featured-grid"></div>
+
+      <!-- Archive: fills itself from the GitHub API -->
+      <div class="archive-wrap" data-reveal>
+        <div class="subsection-head">
+          <h3 class="subsection-title">Everything else</h3>
+          <span class="subsection-note" id="archive-count"></span>
+        </div>
+        <div class="archive-tools">
+          <div class="archive-search">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input id="project-search" type="search" placeholder="Search projects, tags, languages…"
+              autocomplete="off" spellcheck="false" aria-label="Search projects" />
+          </div>
+          <div class="filter-chips" id="project-filters" role="group" aria-label="Filter projects by category"></div>
+        </div>
+        <div class="archive-grid" id="archive-grid"></div>
+        <p class="archive-empty" id="archive-empty" hidden>No projects match that search.</p>
+        <p class="archive-note" id="archive-note" hidden></p>
+      </div>
     </section>
 
     <!-- ========================= ACHIEVEMENTS ========================= -->
@@ -206,6 +232,7 @@
   <script src="js/data.js"></script>
   <script src="js/neural.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/projects.js"></script>
   <script src="js/chatbot.js"></script>
 </body>
 </html>
