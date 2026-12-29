@@ -36,7 +36,7 @@
   $("#fact-location").textContent = P.location;
   $("#fact-status").textContent = P.status;
   $("#year").textContent = new Date().getFullYear();
-  document.title = `${P.name} — AI & Computing Science`;
+  document.title = `${P.name} | Computing Science (AI), UAlberta — Summer 2027 CS Intern`;
 
   // Email links
   $("#contact-email").href = safeUrl("mailto:" + P.email);
