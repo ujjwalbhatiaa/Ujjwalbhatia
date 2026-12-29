@@ -915,6 +915,24 @@ const DATA = {
     //   repo: "https://github.com/you/repo", // or ""
     //   highlight: "Featured",
     // },
+    {
+      title: "raft-log — Raft Consensus, From Scratch",
+      blurb:
+        "A dependency-free implementation of the Raft consensus protocol in Python: leader election with one vote per term and the up-to-date-log rule, AppendEntries replication with prev_log_index/prev_log_term consistency checks and conflicting-suffix truncation, commit-index advancement only on a majority in the leader's own term, and immediate demotion on any higher term. The protocol lives in one readable ~230-line file with the transport passed in as a function, so a three-node cluster runs an election and a log write in microseconds with no sockets and no sleeps. Snapshots, dynamic membership and persistence are deliberately out of scope.",
+      tags: ["Python", "Distributed Systems", "Consensus", "Testing"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/raft-log",
+      highlight: "Deterministic 3-node cluster",
+    },
+    {
+      title: "lsh-ann — Locality-Sensitive Hashing ANN Index",
+      blurb:
+        "An approximate nearest-neighbour index for cosine similarity in pure Python with no dependencies: random-hyperplane LSH across multiple tables, bit-signature buckets, and exact rescoring of the candidate set, so a returned score is never an approximation - only the candidate set is. Ships a recall harness that measures the index against exact search instead of asking you to trust it, and the test suite pins both directions of the rows/tables trade-off: more tables raise recall at a memory cost, more rows per table sharpen each bucket and cut the chance of a collision.",
+      tags: ["Python", "Information Retrieval", "Algorithms", "Vector Search"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/lsh-ann",
+      highlight: "Measured recall, not claimed",
+    },
   ],
 
   /* ----------------------------------------------------------- ACHIEVEMENTS */
@@ -1045,3 +1063,4 @@ const DATA = {
 
 // Make available to the rest of the site
 window.DATA = DATA;
+
