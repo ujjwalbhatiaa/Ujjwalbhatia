@@ -41,6 +41,28 @@ const FEATURED_PROJECTS = [
     link: "",
   },
   {
+    repo: "lsm-kv",
+    title: "lsm-kv",
+    sub: "LSM-tree key-value store with crash recovery",
+    kind: "Storage",
+    blurb: "Write-ahead log with CRC-checked recovery, memtable flush to SSTables, sparse indexes and bloom filters, tombstones, range scans, and compaction — a real storage engine, tested end to end.",
+    metrics: [["28/28", "tests passing"], ["WAL+CRC", "crash recovery"]],
+    tags: ["Python", "Systems", "Databases", "Storage"],
+    highlight: "Newest",
+    link: "",
+  },
+  {
+    repo: "dagrunner",
+    title: "dagrunner",
+    sub: "DAG workflow engine with parallel execution",
+    kind: "Systems",
+    blurb: "Cycle detection, a bounded parallel worker pool, retry with backoff, per-task timeouts, failure skip-propagation, and persistent resume so an interrupted run picks up where it stopped.",
+    metrics: [["24/24", "tests passing"], ["parallel", "bounded pool"]],
+    tags: ["Python", "Systems", "Concurrency", "Testing"],
+    highlight: "Newest",
+    link: "",
+  },
+  {
     repo: "raft-log",
     title: "raft-log",
     sub: "Raft consensus, from scratch",
@@ -101,18 +123,6 @@ const FEATURED_PROJECTS = [
     link: "https://ujjwalbhatiaa.github.io/study-group-matcher/",
   },
   {
-    repo: "kv-store",
-    title: "kv-store",
-    sub: "Log-structured key-value store",
-    kind: "Storage",
-    blurb:
-      "An append-only log for durable writes, an in-memory hash index for O(1) reads, tombstone deletes, and crash recovery that replays the log and truncates a torn tail. The Bitcask shape, benchmarked and tested rather than assumed.",
-    metrics: [["784k/s", "reads"], ["1.5k/s", "fsync'd writes"]],
-    tags: ["Python", "Systems", "Databases"],
-    highlight: "Crash-safe",
-    link: "",
-  },
-  {
     repo: "rag-from-scratch",
     title: "rag-from-scratch",
     sub: "Retrieval-augmented generation, no frameworks",
@@ -153,7 +163,7 @@ const PROJECT_FILTERS = [
   const API = "https://api.github.com/users/" + GH_USER + "/repos?per_page=100&page=";
   const excluded = new Set(PROJECT_EXCLUDE.map((s) => String(s).toLowerCase()));
 
-  const state = { filter: "all", query: "", repos: null, error: null, items: [] };
+  const state = { filter: "all", query: "", repos: null, error: null, items: [], limit: 24 };
 
   /* ------------------------------------------------------------- helpers */
   function esc(value) {
@@ -398,7 +408,8 @@ const PROJECT_FILTERS = [
     const grid = document.getElementById("archive-grid");
     if (!grid) return;
     const featured = new Set(FEATURED_PROJECTS.map((f) => String(f.repo || "").toLowerCase()));
-    const all = state.items.filter((item) => !featured.has(item.slug));
+    const searching = state.query.trim() !== "" || state.filter !== "all";
+    const all = searching ? state.items.slice() : state.items.filter((item) => !featured.has(item.slug));
     const query = state.query.trim().toLowerCase();
     const shown = all.filter((item) => {
       if (state.filter !== "all" && categoriesOf(item).indexOf(state.filter) === -1) return false;
@@ -407,13 +418,21 @@ const PROJECT_FILTERS = [
       return hay.indexOf(query) !== -1;
     });
 
+    const visible = searching ? shown : shown.slice(0, state.limit);
     const frag = document.createDocumentFragment();
-    shown.forEach((item) => frag.appendChild(rowFor(item)));
+    visible.forEach((item) => frag.appendChild(rowFor(item)));
+    if (!searching && shown.length > visible.length) {
+      const more = document.createElement("button");
+      more.type = "button"; more.className = "chip archive-more";
+      more.textContent = "Show all " + shown.length + " projects ↓";
+      more.addEventListener("click", () => { state.limit = shown.length; renderArchive(); });
+      frag.appendChild(more);
+    }
     grid.innerHTML = "";
     grid.appendChild(frag);
 
     const count = document.getElementById("archive-count");
-    if (count) count.textContent = shown.length + " of " + all.length + " projects";
+    if (count) count.textContent = (searching ? shown.length : Math.min(state.limit, shown.length)) + " of " + all.length + " projects";
 
     const empty = document.getElementById("archive-empty");
     if (empty) empty.hidden = shown.length > 0;
