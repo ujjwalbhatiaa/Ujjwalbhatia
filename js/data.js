@@ -232,6 +232,24 @@ const DATA = {
   // `link` and `repo` are optional — leave "" to hide the button.
   projects: [
     {
+      title: "tinysql — SQL Engine over CSV, From Scratch",
+      blurb:
+        "A SQL engine written from scratch in Python (standard library only): a tokenizer with position-tracked errors, a recursive-descent parser with correct operator precedence, INNER/LEFT joins, hash aggregation with GROUP BY/HAVING, multi-key ORDER BY, and full NULL semantics (three-valued comparisons, COUNT(col) skipping nulls). Executes against CSV files, with a CLI and a library API. Backed by a 44-test pytest suite covering the tokenizer, parser, predicates, joins, aggregates, sorting, NULL handling and the CLI.",
+      tags: ["Python", "Databases", "Parsers", "SQL"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/tinysql",
+      highlight: "44 tests, zero dependencies",
+    },
+    {
+      title: "microhttp — HTTP/1.1 Server on Raw Sockets",
+      blurb:
+        "An HTTP/1.1 server built directly on sockets: hand-written request parsing with Content-Length and chunked framing, keep-alive with pipelined request buffering, HEAD and 204 handling, a router with typed path converters, and static file serving with ETag revalidation (304) and byte ranges (206/416). Returns 405 with an Allow header and refuses to buffer past its header/body limits (431/413) instead of growing without bound. 38 tests drive real sockets against a real server.",
+      tags: ["Python", "Networking", "HTTP", "Systems"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/microhttp",
+      highlight: "keep-alive, ETags, ranges",
+    },
+    {
       title: "tiny-redis — RESP-Protocol Redis Clone",
       blurb:
         "A Redis clone in pure Python (standard library only) that the real `redis-cli` can talk to: strings, lists, sets, and hashes with key expiry, glob `KEYS`, cursor-based `SCAN` iteration with `MATCH`/`COUNT`, set algebra (`SINTER`/`SUNION`/`SDIFF`), numeric commands, and RDB-style snapshots with save/load. Thread-safe keyspace behind a re-entrant lock, with an incremental RESP protocol parser. Benchmarked at ~36k ops/sec over loopback; backed by a 212-test pytest suite that spins up a real server and speaks RESP over a socket. Also shipped 40 dependency-free Python CLI tools, one per day (Nov 7–Dec 16, 2026), each with its own test suite.",
@@ -1583,4 +1601,3 @@ const DATA = {
 
 // Make available to the rest of the site
 window.DATA = DATA;
-
