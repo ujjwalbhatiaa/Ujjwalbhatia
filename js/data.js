@@ -232,6 +232,24 @@ const DATA = {
   // `link` and `repo` are optional — leave "" to hide the button.
   projects: [
     {
+      title: "hnsw-ann — HNSW Vector Index from Scratch",
+      blurb:
+        "A hierarchical navigable small-world index for approximate nearest-neighbour search, written from scratch in pure Python with no dependencies. Multi-layer graph with geometric level assignment, greedy descent on upper layers and ef-bounded beam search at layer 0, and Algorithm 4 neighbour selection (a candidate is kept only if it is closer to the query than to every neighbour already chosen) so long-range links survive and recall holds up. Bidirectional links with per-layer degree caps and shrink-on-overflow, pluggable distance (L2 or cosine), tombstones for deletion, deterministic seeding. Ships a recall/latency harness against brute force: 0.984 recall@10 at ef=40 and 0.999 at ef=80 on 2,000 vectors, with the full table in the README. 16 tests.",
+      tags: ["Python", "Vector Search", "Algorithms", "ANN"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/hnsw-ann",
+      highlight: "0.984 recall@10, 16 tests",
+    },
+    {
+      title: "walstore — Crash-Safe Store on a Write-Ahead Log",
+      blurb:
+        "A key-value store whose centre of gravity is what happens when the process dies mid-write. Every record is length-prefixed and CRC32-checksummed, with a delete flag instead of in-place mutation. Recovery replays from the start and stops at the first short, malformed or checksum-failing record, then truncates the file there, so a power loss costs the last append and nothing else. Compaction rewrites the live set and swaps it in with an atomic os.replace, leaving the old log intact if it crashes. Two durability modes (fsync every write, or leave it to the OS) and a lock that keeps concurrent readers from ever seeing a half-applied record. 18 tests cover torn tails, CRC corruption, tombstone durability, compaction, unicode keys and concurrent access.",
+      tags: ["Python", "Systems", "Databases", "Durability"],
+      link: "",
+      repo: "https://github.com/ujjwalbhatiaa/walstore",
+      highlight: "torn-write recovery, 18 tests",
+    },
+    {
       title: "tinysql — SQL Engine over CSV, From Scratch",
       blurb:
         "A SQL engine written from scratch in Python (standard library only): a tokenizer with position-tracked errors, a recursive-descent parser with correct operator precedence, INNER/LEFT joins, hash aggregation with GROUP BY/HAVING, multi-key ORDER BY, and full NULL semantics (three-valued comparisons, COUNT(col) skipping nulls). Executes against CSV files, with a CLI and a library API. Backed by a 44-test pytest suite covering the tokenizer, parser, predicates, joins, aggregates, sorting, NULL handling and the CLI.",
